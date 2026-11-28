@@ -1,0 +1,24 @@
+# Secrets – never commit database credentials
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.vercel

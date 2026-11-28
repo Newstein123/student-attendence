@@ -1,0 +1,1017 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "AttendEase API",
+  "dateExported": "2026-11-28T10:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "b7fc7231-497a-42e6-8f29-5b5532155360",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "name": "Health",
+      "containerId": "",
+      "created": "2026-11-28T10:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "name": "Auth",
+      "containerId": "",
+      "created": "2026-11-28T10:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "name": "Students",
+      "containerId": "",
+      "created": "2026-11-28T10:00:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "name": "Attendance",
+      "containerId": "",
+      "created": "2026-11-28T10:00:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "b9739c43-a0ae-4fd9-bfaa-9fef17b8683d",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "name": "Dashboard",
+      "containerId": "",
+      "created": "2026-11-28T10:00:00.000Z",
+      "sortNum": 50000
+    },
+    {
+      "_id": "a25c32b4-163f-4258-900f-ae5e1c2b0f38",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "name": "Errors",
+      "containerId": "",
+      "created": "2026-11-28T10:00:00.000Z",
+      "sortNum": 60000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "cc6fb9eb-ebb2-4d59-be2a-a467a280be12",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b7fc7231-497a-42e6-8f29-5b5532155360",
+      "name": "Root - API is running",
+      "url": "{{baseUrl}}/",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "aab1471b-965a-4e31-bfbe-daa163eb47e8",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b7fc7231-497a-42e6-8f29-5b5532155360",
+      "name": "Health check",
+      "url": "{{baseUrl}}/api/health",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "b5e27cd4-6205-40a6-bfff-496099011f8c",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Register teacher (201)",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"New Teacher\",\n  \"email\": \"new.teacher@attendease.com\",\n  \"password\": \"secret123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "45f15e1c-f504-449c-a653-72ab4a98f932",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Register duplicate email (409)",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Aye Aye\",\n  \"email\": \"teacher@attendease.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9b8cf6a8-8ce1-419f-b306-87c04bc04ac7",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Register short password (400)",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"X\",\n  \"email\": \"x@attendease.com\",\n  \"password\": \"123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c8c5254f-6433-4705-8fdf-5b1bbff64723",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Login demo teacher (200, saves token)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"teacher@attendease.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "8247cbcd-2f75-4ffd-ad5b-ff7274192228",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Login wrong password (401)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"teacher@attendease.com\",\n  \"password\": \"wrongpass\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4fec53b8-500b-4055-a255-2723741acf93",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Login malformed JSON (400)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{ \"email\": \"teacher@attendease.com\", ",
+        "form": []
+      }
+    },
+    {
+      "_id": "2957daa5-b666-4673-8085-3909ac10349e",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Me (200)",
+      "url": "{{baseUrl}}/api/auth/me",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "21d7741c-50f0-4b40-9e15-70f47036b7a5",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "dd22bf2c-95a0-4242-991f-53239f6dcf0e",
+      "name": "Me without token (401)",
+      "url": "{{baseUrl}}/api/auth/me",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "047c3cf8-5702-457e-bf11-ca872df541e7",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "List students",
+      "url": "{{baseUrl}}/api/students",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "3636aa8e-dbeb-4a33-b557-a413310c5fc5",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "List students - search + class",
+      "url": "{{baseUrl}}/api/students?search=min&class_name=CSC452-A",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "9b5594ef-f7b5-42ed-9f03-35c4efc0c496",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "List classes",
+      "url": "{{baseUrl}}/api/students/classes",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "8af442f3-586f-46ae-8a46-f6eef3904b7a",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Get student 1",
+      "url": "{{baseUrl}}/api/students/1",
+      "method": "GET",
+      "sortNum": 140000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "77482f50-5c54-4b2b-bd84-8a33130d8099",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Get student - bad id (400)",
+      "url": "{{baseUrl}}/api/students/abc",
+      "method": "GET",
+      "sortNum": 150000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "c6f7159e-f007-466c-8233-096e92a144fa",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Get student - not found (404)",
+      "url": "{{baseUrl}}/api/students/99999",
+      "method": "GET",
+      "sortNum": 160000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "f75ab659-2c19-4d60-87dd-9b874d5773fe",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Create student (201)",
+      "url": "{{baseUrl}}/api/students",
+      "method": "POST",
+      "sortNum": 170000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"student_no\": \"CSC2024099\",\n  \"full_name\": \"Test Student\",\n  \"email\": \"test.student@uni.ac.th\",\n  \"class_name\": \"CSC452-A\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "315357d0-36ca-4708-ab45-64f966e30cb0",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Create student - duplicate student_no (409)",
+      "url": "{{baseUrl}}/api/students",
+      "method": "POST",
+      "sortNum": 180000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"student_no\": \"CSC2024001\",\n  \"full_name\": \"Duplicate\",\n  \"email\": \"\",\n  \"class_name\": \"CSC452-A\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "6bf38609-634d-484c-9d56-8f89b0a03b3a",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Create student - missing fields (400)",
+      "url": "{{baseUrl}}/api/students",
+      "method": "POST",
+      "sortNum": 190000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"full_name\": \"No Number\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ff4ab1a6-7a93-45e9-9de1-008349c2f3a3",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Update student 1",
+      "url": "{{baseUrl}}/api/students/1",
+      "method": "PUT",
+      "sortNum": 200000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"student_no\": \"CSC2024001\",\n  \"full_name\": \"Min Thant\",\n  \"email\": \"min.thant@uni.ac.th\",\n  \"class_name\": \"CSC452-A\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "88193bf0-ec53-43e7-9c7a-64d7c842f2b6",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Student attendance history",
+      "url": "{{baseUrl}}/api/students/1/attendance?from=2026-11-01&to=2026-11-30",
+      "method": "GET",
+      "sortNum": 210000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "92fe0f6b-b9c4-4588-a85d-f67a2aa658ab",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "c1b7fae1-2ce6-46c4-a972-fe1772921b98",
+      "name": "Delete student (change id first!)",
+      "url": "{{baseUrl}}/api/students/13",
+      "method": "DELETE",
+      "sortNum": 220000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "c1c3881e-5d5f-4c58-b0c7-4454b66779a8",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "List attendance - all",
+      "url": "{{baseUrl}}/api/attendance",
+      "method": "GET",
+      "sortNum": 230000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "18b4f111-9c2d-408c-af47-f5274819d8d9",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "List attendance - filters",
+      "url": "{{baseUrl}}/api/attendance?from=2026-11-20&to=2026-11-28&status=late&class_name=CSC452-B",
+      "method": "GET",
+      "sortNum": 240000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "d75d086c-33c7-4d25-9f23-dbdf1356fd7d",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "List attendance - bad date (400)",
+      "url": "{{baseUrl}}/api/attendance?date=2026-02-30",
+      "method": "GET",
+      "sortNum": 250000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "06e0e003-20fb-461e-88e5-4fdcb7942e65",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Attendance sheet for a day",
+      "url": "{{baseUrl}}/api/attendance/sheet?date=2026-11-28&class_name=CSC452-B",
+      "method": "GET",
+      "sortNum": 260000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "b1e8c512-1b6b-41cf-8639-cee32ab0d819",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Attendance sheet - missing date (400)",
+      "url": "{{baseUrl}}/api/attendance/sheet",
+      "method": "GET",
+      "sortNum": 270000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "9c18107a-6a2b-4c6a-a7a4-3751658d81a5",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Bulk save (200)",
+      "url": "{{baseUrl}}/api/attendance/bulk",
+      "method": "POST",
+      "sortNum": 280000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"attendance_date\": \"2026-11-28\",\n  \"records\": [\n    {\n      \"student_id\": 7,\n      \"status\": \"present\"\n    },\n    {\n      \"student_id\": 8,\n      \"status\": \"late\",\n      \"remarks\": \"Bus delay\"\n    },\n    {\n      \"student_id\": 9,\n      \"status\": \"absent\",\n      \"remarks\": \"\"\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "49e5bd33-d1f1-4d22-9e11-63bf123f2cdc",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Bulk save - unknown student (404)",
+      "url": "{{baseUrl}}/api/attendance/bulk",
+      "method": "POST",
+      "sortNum": 290000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"attendance_date\": \"2026-11-28\",\n  \"records\": [\n    {\n      \"student_id\": 99999,\n      \"status\": \"present\"\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ba7126f6-ba95-4e41-9f66-0e2441e38a4f",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Bulk save - empty records (400)",
+      "url": "{{baseUrl}}/api/attendance/bulk",
+      "method": "POST",
+      "sortNum": 300000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"attendance_date\": \"2026-11-28\",\n  \"records\": []\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9b39aaf5-d578-4423-8f9b-243c704b4330",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Create attendance (201)",
+      "url": "{{baseUrl}}/api/attendance",
+      "method": "POST",
+      "sortNum": 310000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"student_id\": 10,\n  \"attendance_date\": \"2026-11-29\",\n  \"status\": \"present\",\n  \"remarks\": \"Make-up class\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "a48999e7-7769-4601-9da0-37d9283e6dc1",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Create attendance - duplicate (409)",
+      "url": "{{baseUrl}}/api/attendance",
+      "method": "POST",
+      "sortNum": 320000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"student_id\": 1,\n  \"attendance_date\": \"2026-11-20\",\n  \"status\": \"present\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "f0ce9fd2-0709-43d8-b172-b79f70e2dd0d",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Create attendance - bad status (400)",
+      "url": "{{baseUrl}}/api/attendance",
+      "method": "POST",
+      "sortNum": 330000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"student_id\": 1,\n  \"attendance_date\": \"2026-11-29\",\n  \"status\": \"sleeping\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "dc495ce5-1f7a-4246-80f4-fc906235cea6",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Get attendance record 1",
+      "url": "{{baseUrl}}/api/attendance/1",
+      "method": "GET",
+      "sortNum": 340000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "3ff96b31-48d2-484b-be7d-4dd2d6e9efe2",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Get attendance - not found (404)",
+      "url": "{{baseUrl}}/api/attendance/99999",
+      "method": "GET",
+      "sortNum": 350000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "1b04c34d-dd01-4c2b-a4a5-b75d929e9c23",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Update attendance record 1",
+      "url": "{{baseUrl}}/api/attendance/1",
+      "method": "PUT",
+      "sortNum": 360000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"late\",\n  \"remarks\": \"Updated from Thunder Client\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "79a97085-8389-41b6-b88b-ef32225a3be9",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "026ccc5e-b6c8-4712-a267-c3366f686719",
+      "name": "Delete attendance (change id first!)",
+      "url": "{{baseUrl}}/api/attendance/99999",
+      "method": "DELETE",
+      "sortNum": 370000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "3710a4bd-3216-4627-9de1-edb6cec57b51",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b9739c43-a0ae-4fd9-bfaa-9fef17b8683d",
+      "name": "Stats - today",
+      "url": "{{baseUrl}}/api/dashboard/stats",
+      "method": "GET",
+      "sortNum": 380000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "9e0908eb-e028-4a59-a621-893c9ac4cea5",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b9739c43-a0ae-4fd9-bfaa-9fef17b8683d",
+      "name": "Stats - given date",
+      "url": "{{baseUrl}}/api/dashboard/stats?date=2026-11-27",
+      "method": "GET",
+      "sortNum": 390000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "04c1d014-fbca-4457-be65-443d62d60da0",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b9739c43-a0ae-4fd9-bfaa-9fef17b8683d",
+      "name": "Trend - last 7 days",
+      "url": "{{baseUrl}}/api/dashboard/trend",
+      "method": "GET",
+      "sortNum": 400000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "0c0a37b2-5017-4f05-8f11-55c9cf2f6241",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b9739c43-a0ae-4fd9-bfaa-9fef17b8683d",
+      "name": "Trend - 10 days ending date",
+      "url": "{{baseUrl}}/api/dashboard/trend?days=10&end_date=2026-11-28",
+      "method": "GET",
+      "sortNum": 410000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "d3ba0e0f-e959-4ef9-b15b-0a350aae9507",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "b9739c43-a0ae-4fd9-bfaa-9fef17b8683d",
+      "name": "Trend - days out of range (400)",
+      "url": "{{baseUrl}}/api/dashboard/trend?days=40",
+      "method": "GET",
+      "sortNum": 420000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "08ca1f42-d0bc-408a-a004-5d43ca8e0cda",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "a25c32b4-163f-4258-900f-ae5e1c2b0f38",
+      "name": "Unknown route (404)",
+      "url": "{{baseUrl}}/api/nope",
+      "method": "GET",
+      "sortNum": 430000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "11f04475-ab17-46aa-925e-97b3e1c9ad8f",
+      "colId": "80e43cc6-2ce6-454f-99d6-82936ee33f48",
+      "containerId": "a25c32b4-163f-4258-900f-ae5e1c2b0f38",
+      "name": "Protected route with garbage token (401)",
+      "url": "{{baseUrl}}/api/students",
+      "method": "GET",
+      "sortNum": 440000,
+      "created": "2026-11-28T10:00:00.000Z",
+      "modified": "2026-11-28T10:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer not-a-real-token"
+        }
+      ],
+      "params": [],
+      "tests": []
+    }
+  ],
+  "settings": {}
+}
