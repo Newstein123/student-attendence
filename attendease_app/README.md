@@ -14,17 +14,18 @@ Only two dependencies are used: the Flutter SDK and [`http`](https://pub.dev/pac
    flutter create . --project-name attendease_app
    flutter pub get
    ```
-3. Set the API URL in `lib/api_config.dart`:
-   ```dart
-   const String baseUrl = 'https://YOUR-VERCEL-PROJECT.vercel.app/api';
-   ```
-   - Deployed backend (recommended): your Vercel https URL + `/api`
-   - Local backend on Android emulator: `http://10.0.2.2:3000/api`
-   - Local backend on iOS simulator / web / desktop: `http://localhost:3000/api`
-4. Run:
-   ```bash
-   flutter run
-   ```
+3. Run. The API URL is chosen at launch with `--dart-define` (no code edits needed).
+   `lib/api_config.dart` reads `API_URL` and defaults to the deployed Vercel API.
+
+   | Use case | Command |
+   |---|---|
+   | Deployed API on Vercel (default, for the demo) | `flutter run -d chrome --web-port 8080` |
+   | Local backend (`npm run dev` on port 3000) | `flutter run -d chrome --web-port 8080 --dart-define-from-file=config/local.json` |
+   | Local backend from Android emulator | `flutter run --dart-define-from-file=config/android_emulator.json` |
+
+   The URLs live in `config/*.json`. They are not secrets (the app exposes them anyway), so
+   they are committed – unlike the backend's `.env`, which holds the database password.
+   After switching config, stop the app and run again (hot reload does not re-read defines).
 
 ### Android notes
 - Release builds need internet permission. Add this inside `<manifest>` in
