@@ -1,11 +1,11 @@
 {
-    "name": "attendease_app",
-    "short_name": "attendease_app",
+    "name": "AttendEase",
+    "short_name": "AttendEase",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#3F51B5",
+    "theme_color": "#3F51B5",
+    "description": "AttendEase – Student Attendance Management System",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
