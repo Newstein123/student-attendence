@@ -6,7 +6,7 @@
 ///   (10.0.2.2 is how the emulator reaches your computer's localhost)
 /// - Local backend + iOS simulator / Flutter web / desktop:
 ///     http://localhost:3000/api
-const String baseUrl = 'https://YOUR-VERCEL-PROJECT.vercel.app/api';
+const String baseUrl = 'http://localhost:3000/api';
 
 /// Holds the logged-in session in memory (no shared_preferences),
 /// so closing the app logs the teacher out.
